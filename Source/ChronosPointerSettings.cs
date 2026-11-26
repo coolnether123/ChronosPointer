@@ -60,14 +60,15 @@ namespace ChronosPointer
         private static readonly Color LegacyBrightHourHighlight = new Color(0.737f, 0.737f, 0.114f, 0.812f);
 
 
-        // Method to ensure cursorThickness is always an even number
         public static float ValidateCursorThickness(float cursor)
         {
-            if (cursor % 2 != 0)
+            if (float.IsNaN(cursor) || float.IsInfinity(cursor))
             {
-                cursor += 1; // Adjust to the next even number
+                return 2f;
             }
-            return cursor;
+
+            float even = Mathf.Round(cursor / 2f) * 2f;
+            return Mathf.Clamp(even, 2f, 10f);
         }
         // Toggles
         public bool DrawArrow = true;
